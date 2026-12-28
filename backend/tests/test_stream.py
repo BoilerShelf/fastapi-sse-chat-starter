@@ -193,7 +193,8 @@ async def test_message_of_4000_characters_is_accepted(app):
     assert response.status_code == 200
 
 
-async def test_openai_without_key_returns_400_and_no_stream(app):
+async def test_openai_without_key_returns_400_and_no_stream(app, monkeypatch):
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     app.dependency_overrides.pop(get_model)
     app.dependency_overrides[get_settings] = lambda: Settings(
         model_provider="openai", openai_api_key="", model_api_key=""
