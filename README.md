@@ -6,6 +6,8 @@ FastAPI SSE streaming for LLM responses: tokens arrive over Server-Sent Events, 
 
 You bring the model: add your own API key, or plug in your own LangChain or LlamaIndex model. Without a key the app still starts, and a chat request returns a clear error that names the variable to set.
 
+Need the full application? See [BoilerShelf Streaming Chatbot](https://www.boilershelf.com/store/ai-chatbots/boilershelf-streaming-chatbot?utm_source=github&utm_medium=readme&utm_campaign=fastapi-sse-chat-starter).
+
 ## Example: streamed LLM tokens over SSE
 
 A real run with `MODEL_PROVIDER=google_genai` and `gemini-3.5-flash-lite`, answering `Explain SSE in one sentence.`:
@@ -228,6 +230,18 @@ This is a starter that shows one pattern. It has no user interface, no authentic
 ## Taking it further
 
 To use this for real you would add: a chat interface, saved conversations and a database, a route that cancels a run by id, rate limiting, user accounts, and a way to choose the model per request.
+
+## Free kit or full kit
+
+| | This free kit | [BoilerShelf Streaming Chatbot](https://www.boilershelf.com/store/ai-chatbots/boilershelf-streaming-chatbot?utm_source=github&utm_medium=readme&utm_campaign=fastapi-sse-chat-starter) |
+|---|---|---|
+| Interface | API only | Next.js and TypeScript chat page |
+| Chat history | Not saved | Saved in MongoDB or PostgreSQL |
+| Stopping a reply | Closing the connection | Stop button with a cancel route; closing the tab also ends the reply |
+| Accounts | None | WithAuth editions add sign-in and private chats |
+| Rate limit | None | Per IP address, with Redis |
+
+The full kit column comes from its product page. Editions differ.
 
 ## FAQ
 **Does it need an API key?**
